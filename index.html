@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Social Media AI Insights</h2>
+
+<input id="q" placeholder="Ask about trends..." size="50">
+<button onclick="ask()">Ask AI</button>
+
+<pre id="out"></pre>
+
+<script>
+async function ask(){
+  let q = document.getElementById("q").value
+  let res = await fetch(`http://127.0.0.1:8000/llm?question=${q}`)
+  let data = await res.json()
+  document.getElementById("out").innerText = data.answer
+}
+</script>
+
+</body>
+</html>
